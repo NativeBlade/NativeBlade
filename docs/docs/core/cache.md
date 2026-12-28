@@ -85,7 +85,7 @@ Cache::put('throttle:login:' . $ip, $attempts + 1, 60);
 public function fetchExchangeRates(): array
 {
     return Cache::remember('rates:USD', 3600, function () {
-        return Http::get('https://api.exchangerate.host/latest?base=USD')->json('rates');
+        return Http::get('https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD')->json('rates');
     });
 }
 ```
